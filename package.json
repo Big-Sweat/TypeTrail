@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/nunito": "^6.0.0",
+    "@fontsource/pixelify-sans": "^6.0.0",
+    "lucide-static": "^1.96.0"
+  }
+}
