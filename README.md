@@ -6,7 +6,7 @@ Practice touch typing with Pip the fox. Use a physical keyboard with a US QWERTY
 
 On your first visit, take the 60-second placement test without looking down, or start with F and J. The Lessons tab lets you revisit the test at any time.
 
-- Work through 30 lessons and earn stars and chapter badges.
+- Work through 50 lessons, 150 stars and 10 chapter badges. Earn Proficient typist at 40 WPM, then aim for Expert typist by completing both final passages at 105 WPM with at least 98% accuracy.
 - Race a pace rival in Trail Sprint or catch falling words in Star Catch.
 - See which letters slow you down, then run a smart drill.
 - Turn on spoken coaching with the speaker button beside Pip.

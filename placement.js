@@ -1,6 +1,6 @@
 // Placement uses the course's existing speed and accuracy targets.
 const eyesRule='Keep your eyes on the screen. Don’t look at your keyboard.'
-const assessmentText="a sad lad had a flash of light the quick brown fox jumps over a lazy dog. Pip left at 8:15. Can you join us? Bring 2 pens, 4 maps and a jacket! We'll walk 3 miles to the lake, then turn back. The trail winds through a stand of tall trees. A red bird lands on a branch and sings a little song. Can you hear the water moving over the rocks? By the time we reach the cabin, the sun is high in the sky. After lunch, we take a different path and discover a small waterfall."
+const assessmentText="a sad lad had a flash of light the quick brown fox jumps over a lazy dog. Pip left at 8:15. Can you join us? Bring 2 pens, 4 maps and a jacket! We'll walk 3 miles to the lake, then turn back. The trail winds through a stand of tall trees. A red bird lands on a branch and sings a little song. Can you hear the water moving over the rocks? By the time we reach the cabin, the sun is high in the sky. After lunch, we take a different path and discover a small waterfall. Behind the curtain of water, the rock is almost black. A short wooden bridge leads to a patch of dry ground where we can stop and rest. We sit for a while, watching the spray drift across the trail. On our way back to town, we try to remember which turn brought us here. Would we find it again without a map? Pip points to a tiny red flag tied to a branch. We make a note of the spot and set off down the hill."
 let pendingPlacement=null
 function placementButton(){
  return btn('placement',I('crosshair',18)+(player.placement?'Retake placement test':'Placement test'),'secondary')
@@ -35,9 +35,13 @@ function recommend(v,session){
  }
  if(index===19&&v.acc>=lessons[19].acc&&v.count>=115){
  index=20
- while(index<28&&v.wpm>=lessons[index].wpm&&v.acc>=lessons[index].acc)index++
+ while(index<finalTrials&&v.wpm>=lessons[index].wpm&&v.acc>=lessons[index].acc){
+  // Keep the original 40 WPM trials until the player is ready for chapter 7.
+  if(index===28&&v.wpm<lessons[30].wpm)break
+  index++
  }
- let reason=index===0?'Start on F and J to build accuracy without a timer.':index===28?'Your pace and accuracy are ready for the first of two final trials.':index>=20?'Work toward '+lessons[index].wpm+' WPM at '+lessons[index].acc+'% accuracy on a full passage.':'Practice '+lessons[index].name.toLowerCase()+' at your own pace. Aim for '+lessons[index].acc+'% accuracy.'
+ }
+ let reason=index===0?'Start on F and J to build accuracy without a timer.':index===finalTrials?'Try both expert trials at 105 WPM with at least 98% accuracy to earn the Expert typist badge.':index>=20?'Work toward '+lessons[index].wpm+' WPM at '+lessons[index].acc+'% accuracy on a full passage.':'Practice '+lessons[index].name.toLowerCase()+' at your own pace. Aim for '+lessons[index].acc+'% accuracy.'
  const misses=Object.entries(session.missed||{})
  for(let [pattern,lesson,topic] of [[/[A-Z]/,15,'capital letters'],[/[?']/ ,16,'questions and apostrophes'],[/[0-9]/,17,'numbers'],[/[!:,@]/,18,'punctuation']]){
  let errors=misses.reduce((sum,[k,n])=>sum+(pattern.test(k)?n:0),0)

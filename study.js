@@ -89,7 +89,7 @@ function generate(n,kind){
  while(out.length<n){let w=pick(pool);if(!out.slice(-5).includes(w))out.push(w)}
  return out.join(' ')
 }
-const tiers=[[0,'Sprout'],[20,'Scout'],[35,'Explorer'],[50,'Ranger'],[70,'Trailblazer'],[90,'Summit master']]
+const tiers=[[0,'Sprout'],[20,'Scout'],[35,'Explorer'],[50,'Ranger'],[70,'Trailblazer'],[90,'Summit master'],[100,'Centurion'],[105,'Expert'],[120,'Trail legend']]
 const rank=w=>tiers.filter(([v])=>v<=w).at(-1)[1]
 const awards=[
  ['First steps','Complete a typing test.','star',v=>v.test],

@@ -162,3 +162,5 @@ input:not([type=checkbox]),textarea{display:block;margin-top:6px;padding:10px;bo
 @media(min-width:991px) and (max-width:1210px){.avatar b{display:none}.avatar b:has(.notSaved){display:block;font-size:0}}
 @media(max-width:560px){.avatar b{display:none}.avatar b:has(.notSaved){display:block;font-size:0}.profileNote{font-size:14px;gap:6px 10px}}
 
+.coursePlay.advanced .passage{height:calc(3 * var(--lh));letter-spacing:0}
+.coursePlay.advanced #lines{transition:none}
