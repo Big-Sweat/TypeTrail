@@ -23,7 +23,16 @@ let db,temporary=false
 try{db=JSON.parse(localStorage.getItem(storageKey))}catch{}
 if(!db)db={active:0,players:[profile('Player')]}
 let player=db.players[db.active]
-function save(){try{localStorage.setItem(storageKey,JSON.stringify(db))}catch{temporary=true;toast('Browser storage unavailable. Progress lasts for this tab only.')} }
+function save(){
+ try{
+  localStorage.setItem(storageKey,JSON.stringify(db))
+  temporary=false
+ }catch{
+  temporary=true
+  toast('Unable to save in this browser. New progress stays in this tab only.')
+ }
+ updateSaveStatus()
+}
 function streak(p=player){let i=p.days[day()]?0:1,n=0;while(p.days[day(-i++)])n++;return n}
 function today(){return player.days[day()]||0}
 function best(p=player,filter=()=>true){return Math.max(0,...p.history.filter(v=>v.test&&filter(v)).map(x=>x.wpm))}

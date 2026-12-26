@@ -13,7 +13,7 @@ On your first visit, take the 60-second placement test without looking down, or 
 
 ## Saving progress
 
-TypeTrail saves progress in this browser on this device. Use Settings to edit your name and the player menu to add a profile on a shared computer. Rankings compare profiles in that same browser. Clearing site data removes saved progress.
+TypeTrail saves progress in this browser on this device. Use Settings to edit your name and the player menu to add a profile on a shared computer. No email or password is required. Anyone using that browser can switch profiles. From Progress, choose Export all rounds to download your history as a CSV file for Excel. Rankings compare profiles in that same browser. Clearing site data removes saved progress.
 
 ## Offline use and development
 

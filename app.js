@@ -19,8 +19,15 @@ function say(s,aloud=true){if($('#message'))$('#message').textContent=s;if(aloud
 function coach(s){
  return `<section class="scene">${art('land','land')}${art('fox','pip')}<div class="bubble"><div class="speaker"><strong>Coach Pip</strong>${iconBtn('voice',player.voice?'volume-2':'volume-x',player.voice?'Mute Pip':'Enable spoken tips','voice')}</div><div id="message" aria-live="polite">${esc(s)}</div></div></section>`
 }
+function updateSaveStatus(){
+ for(const el of document.querySelectorAll('[data-save]')){
+  el.textContent=temporary?'Not saved':el.dataset.save==='short'?'Saved here':'Saved in this browser'
+  el.classList.toggle('notSaved',temporary)
+ }
+}
 function header(){
- $('header').innerHTML=`<div class="top">${btn('page:Typing test',art('head')+'TypeTrail','brand')}<nav>${Object.entries(pages).map(([name,i])=>btn('page:'+name,I(i)+name,page===name?'active':'')).join('')}</nav><div class="account">${btn('streak',art('fire')+streak(),'streak','Practice streak')}${iconBtn('settings','settings','Settings')}${btn('profiles','<span>'+esc(player.name.charAt(0).toUpperCase())+'</span>'+I('chevron-down',15),'avatar','Switch profile')}</div></div>`
+ $('header').innerHTML=`<div class="top">${btn('page:Typing test',art('head')+'TypeTrail','brand')}<nav>${Object.entries(pages).map(([name,i])=>btn('page:'+name,I(i)+name,page===name?'active':'')).join('')}</nav><div class="account">${btn('streak',art('fire')+streak(),'streak','Practice streak')}${iconBtn('settings','settings','Settings')}${btn('profiles','<span>'+esc(player.name.charAt(0).toUpperCase())+'</span><b>'+esc(player.name)+'<small data-save="short"></small></b>'+I('chevron-down',15),'avatar','Switch profile')}</div></div>`
+ updateSaveStatus()
 }
 function openProfile(){
  const firstVisit=!player.welcomed&&!player.history.length&&!player.placement&&!cleared()
@@ -34,7 +41,8 @@ function firstVisit(){
  main.innerHTML=coach(greeting)+`<section class="grid2 firstChoices" aria-label="Choose how to start">
  ${option('placement','gem','Take the placement test','Type for 60 seconds without looking at your keyboard. I’ll use your speed and accuracy to find your starting lesson.','See test instructions')}
  ${option('lesson:0','star','Start from the beginning','Start with F and J. I’ll show you where to put your fingers and guide you one key at a time. There’s no timer.','Start lesson 1')}
- </section>`
+ </section><div class="profileNote">${I('user-round',18)}<strong>${esc(player.name)}</strong><span data-save></span>${btn('settings','Edit name','link')}${btn('profiles','Switch player','link')}</div>`
+ updateSaveStatus()
  speak(greeting)
 }
 function welcome(){
@@ -239,7 +247,7 @@ function progress(){
  }).join('')+'</div>').join('')}</div><p>Pick any key to practice. Green is 98% or higher, yellow is 90–97%, and red is below 90%.</p></section>
  <section class="box"><div class="row"><h3>${art('gem')}Focus keys</h3>${btn('mode:Smart drill','Smart drill '+I('arrow-right',16),'link')}</div>${list.length?list.map(z=>'<div class="row trouble">'+btn('key:'+z.key,z.key,'secondary')+'<span>'+z.misses+(z.misses===1?' miss in ':' misses in ')+z.n+(z.n===1?' try':' tries')+'</span><small>'+(z.ms?z.ms+' ms':'–')+'</small></div>').join(''):'<p>'+(!h.length?'Complete a round to see your weak keys.':'No trouble spots yet. Try another round to collect more samples.')+'</p>'}<small>Pip looks at the last 32 tries per letter or pair and checks your typical time between keys.</small></section></div>
  <section class="box history"><h3>Test speed</h3>${recent.length?'<div class="chart">'+recent.map(v=>'<div style="height:'+Math.max(4,v.wpm/best()*100||4)+'%"><b>'+v.wpm+'</b></div>').join('')+'</div><small>Last '+recent.length+(recent.length===1?' test':' tests')+' in WPM · Oldest to newest</small>':'<p>Your speed chart will appear after your first test.</p>'}</section>
- <section class="box history"><h3>Recent rounds</h3>${h.length?table(['Round','Date','WPM','Accuracy','XP'],h.slice(0,20).map(v=>[v.mode+(v.lesson?' '+v.lesson:'')+' · '+v.seconds+'s',new Date(v.date).toLocaleDateString(),v.wpm,v.acc+'%','+'+v.xp])):'<p>Complete a test, game or drill to get started.</p>'}</section>`
+ <section class="box history"><div class="row wrap"><h3>Recent rounds</h3>${h.length?btn('export',I('download',16)+'Export all rounds (.csv)','link'):''}</div>${h.length?table(['Round','Date','WPM','Accuracy','XP'],h.slice(0,20).map(v=>[v.mode+(v.lesson?' '+v.lesson:'')+' · '+v.seconds+'s',new Date(v.date).toLocaleDateString(),v.wpm,v.acc+'%','+'+v.xp])):'<p>Complete a test, game or drill to get started.</p>'}</section>`
 }
 function table(cols,rows){return '<div class="scroll"><table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 let ranking='All tests'
@@ -269,11 +277,24 @@ function settings(){
  <label>Daily goal in minutes<input id="goal" type="number" min="1" max="120" required value="${player.goal}"></label>
  <label class="check"><input type="checkbox" id="speak" ${player.voice?'checked':''}>Speak Pip’s tips aloud</label>
  <label class="check"><input type="checkbox" id="hints" ${player.hints?'checked':''}>Coach me during rounds</label>
- <small>Your progress is saved in this browser. Use the same file and browser each time you practice.</small>
+ <small>${temporary?'Browser storage is unavailable. Changes stay in this tab only.':'Progress saves on this device. Use the same browser and avoid clearing site data to keep it.'}</small>
  <button class="primary">Save settings</button></form>`)
 }
+function exportRounds(){
+ const rows=[['Date (UTC)','Activity','Lesson','Seconds','WPM','Accuracy','Correct keys','Misses','XP','Stars']]
+ for(const v of player.history)rows.push([new Date(v.date).toISOString(),v.mode,v.lesson??'',v.seconds,v.wpm,v.acc+'%',v.count,v.errors,v.xp,v.stars??''])
+ const csv=rows.map(row=>row.map(value=>{
+  const s=String(value)
+  return '"'+(/^[=+@\-\s]/.test(s)?"'":'')+s.replaceAll('"','""')+'"'
+ }).join(',')).join('\r\n')
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}))
+ link.download='TypeTrail-'+new Date().toISOString().slice(0,10)+'.csv'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
 function profiles(){
- modal('Players',`<div class="players">${db.players.map((p,i)=>btn('switch:'+i,esc(p.name)+(i===db.active?I('check',18):''),'secondary')).join('')}</div><form id="add"><label>New player<input required maxlength="20" id="newName" placeholder="Display name"></label><button class="primary">Create profile</button></form>`)
+ modal('Players',`<p>${temporary?'Browser storage is unavailable. Changes stay in this tab only.':'Progress saves automatically on this browser and device. Anyone using this browser can switch players.'}</p><div class="players">${db.players.map((p,i)=>btn('switch:'+i,esc(p.name)+(i===db.active?I('check',18):''),'secondary')).join('')}</div><form id="add"><label>Add a player<input required maxlength="20" id="newName" placeholder="Name or nickname" autocomplete="off"></label><small>Just a name. No email or password needed.</small><button class="primary">Create profile</button></form>`)
 }
 function content(){
  if(mode==='Smart drill')return modal('Smart drill','<p>'+esc(advice())+'</p><p>Pip picks up to three letters or pairs using your recent misses and typing speed.</p>'+btn('mode:Smart drill','Refresh drill','primary'))
@@ -294,6 +315,7 @@ function act(a){
  if(action==='close'){dialog.close();window.speechSynthesis?.cancel();return}
  if(action==='voice')return toggleVoice()
  if(action==='profiles')return profiles()
+ if(action==='export')return exportRounds()
  if(action==='settings')return settings()
  if(action==='content')return content()
  if(action==='streak')return modal('Practice streak',art('fire','big')+'<h2>'+streak()+' day'+(streak()===1?'':'s')+'</h2><p>Finish a round each day to keep your streak going. '+(today()?'You’ve already practiced today!':'Complete a round today to add a day.')+'</p>'+btn('close','Got it','primary'))
@@ -338,7 +360,7 @@ dialog.addEventListener('submit',e=>{
  if($('.extras'))$('.extras').outerHTML=extras()
  if(round&&round.start===null&&!round.game&&page!=='Lessons')say(welcome(),false)
  if(!round&&page!=='Typing test')render()
- drawArt();toast('Settings saved')
+ drawArt();if(!temporary)toast('Settings saved')
  }
  if(id==='own'){
  let t=$('#custom').value.replace(/\s+/g,' ').trim().replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...')
