@@ -59,7 +59,7 @@ function sessionBar(){
  return `<div class="readout"><strong id="remaining">${I(mode==='Time'?'timer':'flag',23)}<span></span></strong><div><span>${I('gauge')}<b id="speed">0</b> WPM</span><span>${I('crosshair')}<b id="accuracy">100</b>% <em>Accuracy</em></span></div></div>`
 }
 function bottomBar(){
- return `<div class="bottom"><span id="prompt">${I('keyboard',19)} Start typing to begin</span><aside>${iconBtn('restart','rotate-ccw','Restart (Esc)')}${iconBtn('full',full?'minimize':'maximize',full?'Exit focus view':'Focus view')}</aside></div>`
+ return `<div class="bottom"><span id="prompt">${I('keyboard',19)} Start typing to begin</span><aside>${page==='Typing test'?btn('practiceGuide',player.practiceGuide?'Hide hands':'Show hands','link'):''}${iconBtn('restart','rotate-ccw','Restart (Esc)')}${iconBtn('full',full?'minimize':'maximize',full?'Exit focus view':'Focus view')}</aside></div>`
 }
 function extras(){
  let secs=today(),goal=player.goal*60,pct=Math.min(100,secs/goal*100),keys=targets()
@@ -72,7 +72,7 @@ function test(){
  if(mode==='Smart drill')focusKeys=manualKey?[manualKey]:targets()
  const text=mode==='Custom'?custom:mode==='Smart drill'?drill(focusKeys,wordCount):generate(mode==='Time'?120:wordCount,kind)
  newRound(text,mode==='Time'?duration:0)
- main.innerHTML=coach(welcome())+`<section class="panel test">${controls()}<div class="practice">${sessionBar()}<div class="passage" tabindex="0" role="textbox" aria-label="Typing practice" aria-multiline="true"><div id="lines"></div></div>${bottomBar()}</div></section>${courseLink()}${extras()}`
+ main.innerHTML=coach(welcome())+`<section class="panel test">${controls()}<div class="practice">${sessionBar()}<div class="passage" tabindex="0" role="textbox" aria-label="Typing practice" aria-multiline="true"><div id="lines"></div></div><div id="keyboardSlot">${player.practiceGuide?keyboardGuide():''}</div>${bottomBar()}</div></section>${courseLink()}${extras()}`
  paintText()
  if(player.voice)speak(welcome())
 }
@@ -89,7 +89,7 @@ function updateText(){
  if(chars[pos+1])chars[pos+1].className=''
  const cur=chars[pos];if(!cur)return
  cur.className=wrong?'cursor wrong':'cursor'
- if(page==='Lessons'){if(round.text[pos]===' ')cur.classList.add('spaceCue');indicate()}
+ if(page==='Lessons'||(page==='Typing test'&&player.practiceGuide)){if(round.text[pos]===' ')cur.classList.add('spaceCue');indicate()}
  const lines=$('#lines'),offset=cur.offsetTop,line=parseFloat(getComputedStyle(lines).lineHeight)
  lines.style.transform='translateY(-'+Math.max(0,offset-line)+'px)'
 }
@@ -330,6 +330,15 @@ function act(a){
  if(action==='placeConfirm')return confirmPlacement()
  if(action==='lesson')return launchLesson(+val)
  if(action==='review')return launchLesson(currentLesson,reviewText)
+ if(action==='practiceGuide'){
+  player.practiceGuide=!player.practiceGuide
+  save()
+  $('#keyboardSlot').innerHTML=player.practiceGuide?keyboardGuide():''
+  $('[data-action=practiceGuide]').textContent=player.practiceGuide?'Hide hands':'Show hands'
+  if(!player.practiceGuide&&round.start===null)$('#prompt').innerHTML=I('keyboard',19)+' Start typing to begin'
+  updateText()
+  return
+ }
  if(action==='guide'){showGuide=!showGuide;$('#keyboardSlot').innerHTML=showGuide?keyboardGuide():'';$('[data-action=guide]').textContent=showGuide?'Hide keys':'Show keys';if(!showGuide&&round.start===null)$('#prompt').innerHTML=I('keyboard',18)+' Start typing to begin';indicate();return}
  if(action==='page')navigate(val)
  if(action==='restart')restart()

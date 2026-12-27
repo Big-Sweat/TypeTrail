@@ -110,26 +110,47 @@ input:not([type=checkbox]),textarea{display:block;margin-top:6px;padding:10px;bo
 .starScore{font-size:34px;letter-spacing:6px;margin:8px 0}.mapTop small{display:block;margin-top:12px}.mapTop p{margin-top:2px}
 .lessonTitle{padding:15px 28px;border-bottom:2px solid var(--line)}
 .coursePlay .practice{padding-top:12px}.coursePlay .passage{margin:8px -4px 10px;height:calc(2 * var(--lh));letter-spacing:.025em}
-.coursePlay .word span.spaceCue:after{content:'␣';position:absolute;top:0;left:0;color:var(--rust);font-family:Consolas,monospace;font-size:.92em}
-.guide{max-width:610px;margin:auto;padding:0 0 9px;user-select:none}.guide>div{display:flex;justify-content:center;gap:1%;margin:5px 0}
-.guide span{display:grid;place-items:center;flex:0 0 7.4%;height:clamp(27px,3.8vh,41px);font:600 17px Jet,monospace;border-radius:6px;background:#f3f2eb;border:1.5px solid #9899a2;box-shadow:0 2px #a4a4aa}
-.guide .shift{flex-basis:12%;font-size:14px}.guide .space{flex-basis:45%;font:800 14px Nunito}
-.guide .anchor{text-decoration:underline;text-underline-offset:3px;background:#d4ece7}
-.guide .on{background:var(--orange);box-shadow:0 2px var(--ink);border-color:var(--ink)}
-#finger{color:var(--rust);font-weight:950;margin-bottom:10px;font-size:18px}
+.word span.spaceCue:after{content:'␣';position:absolute;top:0;left:0;color:var(--rust);font-family:Consolas,monospace;font-size:.92em}
+.guide{width:min(100%,700px);margin:0 auto 8px;text-align:center;user-select:none}
+.guide svg{display:block;width:100%;overflow:visible}
+#finger{color:var(--rust);font-weight:950;margin-bottom:6px;font-size:18px}
+#finger span{color:#007061}
+.keyFaces rect{fill:#f6f5ef;stroke:#999baa;stroke-width:1.5;filter:drop-shadow(0 2px #a9a9b1)}
+.keyFaces .anchor{fill:#c5e6e1;stroke:#578784}
+.keyFaces .on{fill:#ff934a;stroke:var(--ink);stroke-width:2.8}
+.keyFaces .modifier{fill:#4de2c2}
+.hands{stroke:#505681;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hands .palm{fill:#c5cbf5;fill-opacity:.76}
+.hands .strike{fill:#ff984c;stroke:#9d390e}
+.hands .modifier{fill:#4de2c2;stroke:#006457}
+.hands .reach{stroke-width:3;stroke-dasharray:3 6;fill:none}
+.keyRings rect{fill:none;stroke:#a63d10;stroke-width:2.5}
+.keyRings .modifier{stroke:#006457}
+.hands .creases{fill:none;stroke:#282c53;stroke-width:2;opacity:.42}
+.hands .cuff{fill:#8075d7;stroke:var(--ink)}
+.hands .trim{stroke:#c6bbff;stroke-width:3;stroke-dasharray:1 8}
+.legends{font:700 19px Jet,monospace;fill:var(--ink);stroke:#fffdf6;stroke-width:3;stroke-linejoin:round;paint-order:stroke;text-anchor:middle}
+.legends .wide{font:900 16px Nunito}
+.test:has(.guide) .passage{height:calc(2 * var(--lh));margin:8px -4px}
+.test .bottom{flex-wrap:wrap}
+.test .bottom aside{margin-left:auto}
+@media(max-height:840px) and (min-width:991px){
+ .guide{width:clamp(500px,76vh,640px);margin-bottom:4px}
+ .coursePlay:has(.guide) .passage{height:3.2em;margin:4px -4px}
+ main:has(.test .guide) .scene{height:126px;min-height:0;margin-bottom:14px;aspect-ratio:auto}
+ main:has(.test .guide) .bubble{padding:8px 16px;font-size:15px}
+ .test:has(.guide) .passage{font-size:23px}
+}
+@media(max-width:630px){.legends{font-size:22px}.legends .wide{font-size:19px}.test .bottom button{font-size:13px}}
 .coursePlay .bottom{margin-top:3px;padding-top:7px}
 @media(min-width:991px) and (max-width:1260px){nav{gap:1px}nav button{padding:0 8px;font-size:15px;gap:5px}.brand{font-size:29px}.top{width:96%}.account{gap:3px}}
 @media(min-width:991px) and (max-width:1080px){nav button{padding:0 6px;font-size:14px}.brand{font-size:26px}.brand canvas{width:35px}.avatar svg{display:none}}
-@media(max-height:840px) and (min-width:991px){main:has(.coursePlay) .scene{height:138px;min-height:0;margin-bottom:16px;aspect-ratio:auto}main:has(.coursePlay) .pip{width:120px}main:has(.coursePlay) .bubble{width:53%;left:18%;padding:7px 16px 10px;font-size:15px}.lessonTitle{padding:10px 26px}.coursePlay .passage{font-size:24px;line-height:1.6em}.coursePlay .practice{padding-top:9px}.guide span{height:28px}}
+@media(max-height:840px) and (min-width:991px){main:has(.coursePlay) .scene{height:138px;min-height:0;margin-bottom:16px;aspect-ratio:auto}main:has(.coursePlay) .pip{width:120px}main:has(.coursePlay) .bubble{width:53%;left:18%;padding:7px 16px 10px;font-size:15px}.lessonTitle{padding:10px 26px}.coursePlay .passage{font-size:24px;line-height:1.6em}.coursePlay .practice{padding-top:9px}}
 @media(max-width:900px){nav button{padding:0 7px}.courseGrid{grid-template-columns:1fr}.chapter p{min-height:0;margin-bottom:16px}.bubble{font-size:15px;line-height:1.3}}
-@media(max-width:630px){nav{gap:0}nav button{padding:0 3px;font-size:10px}.courseLink{padding:12px;gap:9px}.courseLink canvas{display:none}.courseLink strong{font-size:16px}.courseLink button,.lessonTitle button{padding:7px 10px;font-size:14px}.courseLink small{font-size:13px}.lessonTitle{padding:10px 12px}.lessonTitle h3{font-size:17px}.guide span{font-size:13px}.guide .shift{font-size:10px}.coursePlay .bottom{font-size:12px}.coursePlay .bottom svg{width:16px}.coursePlay .bottom button{font-size:12px}.lessonRow{gap:8px}.lessonRow small{font-size:12px}.bubble{font-size:14px}.scene{min-height:176px}}
+@media(max-width:630px){nav{gap:0}nav button{padding:0 3px;font-size:10px}.courseLink{padding:12px;gap:9px}.courseLink canvas{display:none}.courseLink strong{font-size:16px}.courseLink button,.lessonTitle button{padding:7px 10px;font-size:14px}.courseLink small{font-size:13px}.lessonTitle{padding:10px 12px}.lessonTitle h3{font-size:17px}.coursePlay .bottom{font-size:12px}.coursePlay .bottom svg{width:16px}.coursePlay .bottom button{font-size:12px}.lessonRow{gap:8px}.lessonRow small{font-size:12px}.bubble{font-size:14px}.scene{min-height:176px}}
 @media(max-width:370px){nav button{font-size:9px}.bubble{font-size:13px}.lessonRow b{font-size:16px}}
 
-.guide>div:nth-child(2){transform:translateX(-6%)}
-.guide>div:nth-child(3){transform:translateX(-2%)}
-.guide>div:nth-child(4){transform:translateX(4%)}
-.guide>div:nth-child(5){transform:translateX(3%)}
-@media(max-width:770px){.guide>div:nth-child(5){transform:none}.guide .shift{flex-basis:10%}.coursePlay .bottom>span{white-space:normal}}
+@media(max-width:770px){.coursePlay .bottom>span{white-space:normal}}
 
 .placeActions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .rule{display:flex;gap:12px;align-items:center;padding:14px 17px;border-radius:12px;background:#ffecd9;color:#783609;line-height:1.4}
@@ -167,8 +188,6 @@ input:not([type=checkbox]),textarea{display:block;margin-top:6px;padding:10px;bo
 .coursePlay.advanced #lines{transition:none}
 
 /* Physical keyboard and per-player fingering */
-.guide{max-width:650px}.guide span{flex-basis:6.5%}.guide .shift{flex-basis:10%}
-.guide>div:nth-child(2){transform:none}.guide>div:nth-child(3){transform:translateX(3%)}.guide>div:nth-child(4){transform:translateX(-2.5%)}.guide>div:nth-child(5){transform:translateX(-2%)}
 .coursePlay .bottom aside{gap:16px}
 #fingerDialog{width:min(710px,95vw);padding:21px 26px 24px}
 #fingerDialog>.row:first-child{margin-bottom:4px}
@@ -652,21 +671,94 @@ function lessonTip(n){
  if(n===17)return 'Use the highlighted finger for each number, then return to your home keys.'
  return tip
 }
+// Key centers are shared by the keycaps, labels and fingertips in SVG units.
+const keyGeometry=new Map()
+keyRows.forEach((row,r)=>row.forEach((key,i)=>{
+ let x=[38,64,78,53,303][r]+50*i,w=45
+ if(key==='LS'){x=39;w=73}
+ if(key==='RS'){x=621;w=81}
+ if(key===' ')w=279
+ keyGeometry.set(key,{x,y:20+38*r,w})
+}))
 function keyboardGuide(){
- return '<div class="guide" aria-label="US QWERTY keyboard"><div id="finger"></div>'+keyRows.map(row=>'<div>'+row.map(k=>{
- const label=k===' '?'Space':k.length>1?'Shift':k.toUpperCase()
- return '<span data-pos="'+allKeys.indexOf(k)+'" class="'+('fj'.includes(k)?'anchor':k===' '?'space':k.length>1?'shift':'')+'">'+esc(label)+'</span>'
- }).join('')+'</div>').join('')+'</div>'
-}
-function indicate(){
- if(!$('.guide'))return
- const expected=round.text[round.pos],key=physicalKey(expected)
- document.querySelectorAll('.guide span.on').forEach(s=>s.classList.remove('on'))
- for(const k of key===expected?[key]:[key,shiftFor(key)])$('.guide [data-pos="'+allKeys.indexOf(k)+'"]')?.classList.add('on')
- if(round.start===null)$('#prompt').innerHTML=I('keyboard',18)+' Type the highlighted key'
- $('#finger').textContent=keyHint(expected)
+ let faces='',labels=''
+ for(const [key,{x,y,w}] of keyGeometry){
+  const pos=allKeys.indexOf(key),label=key===' '?'Space':key.length>1?'Shift':key.toUpperCase()
+  faces+='<rect data-pos="'+pos+'" x="'+(x-w/2)+'" y="'+(y-16)+'" width="'+w+'" height="32" rx="6" class="'+('fj'.includes(key)?'anchor':'')+'"><title>'+esc(keyName(key))+'</title></rect>'
+  labels+='<text x="'+x+'" y="'+(y+6)+'" class="'+(w>45?'wide':'')+'">'+esc(label)+'</text>'
+ }
+ return '<div class="guide"><div id="finger"></div><svg viewBox="0 0 695 258" aria-hidden="true"><g class="keyFaces">'+faces+'</g><g class="hands"></g><g class="keyRings"></g><g class="legends">'+labels+'</g></svg></div>'
 }
 
+// Draw both hands from the same outline, mirrored around their home keys.
+// Limit the reach so a custom cross-hand assignment never twists the fingers.
+function drawHand(right,active){
+ const sign=right?-1:1,pinky=right?7:0
+ const homeX=keyGeometry.get(right?';':'a').x
+ const outer=keyGeometry.get(active.get(pinky)?.key)
+ const slide=outer?Math.min(72,Math.max(0,(homeX-outer.x)*sign-51)):0
+ const origin=homeX-sign*slide
+ const raised=[0,1,2,3].some(i=>keyGeometry.get(active.get(pinky+sign*i)?.key)?.y===20)
+ const lift=raised?25:0
+ let outline='M -6 '+(183-lift),details='',highlights='',links=''
+ function digit(id,path,detail,x,y){
+  outline+=' L'+path
+  const target=active.get(id)
+  if(target){
+   highlights+='<path data-finger="'+id+'" class="'+target.role+'" d="M '+path+' Z"/>'
+   // Link unusual assignments to the highlighted key without crossing the fingers.
+   const point=keyGeometry.get(target.key),tx=(point.x-origin)*sign
+   if(Math.abs(tx-x)>point.w/2+9||Math.abs(point.y-y)>26)
+    links+='<path class="reach '+target.role+'" d="M '+x+' '+y+' L'+tx+' '+point.y+'"/>'
+  }
+  details+=detail
+ }
+ for(let i=0;i<4;i++){
+  const id=pinky+sign*i, target=active.get(id)
+  const bx=[12,55,97,139][i],by=[183,171,167,177][i]-lift
+  const home=50*i
+  let x=home,y=[110,100,96,103][i]-lift*.68
+  if(target){
+   const point=keyGeometry.get(target.key)
+   const dx=(point.x-origin)*sign-home
+   x+=Math.max(i===0?-49:-27,Math.min(i===3?53:27,dx))
+   y=Math.min(146,point.y+5)
+  }
+  // Round the fingertip perpendicular to its direction of travel.
+  const angle=Math.atan2(x-bx,by-y)*.82
+  const rx=14*Math.cos(angle),ry=14*Math.sin(angle)
+  const path=`${bx-18} ${by} Q${bx-18} ${by-15} ${x-rx} ${y-ry} a14 14 0 0 1 ${2*rx} ${2*ry} Q${bx+18} ${by-15} ${bx+18} ${by}`
+  digit(id,path,`M${(x+bx)/2-6} ${(y+by)/2} q6 -3 12 0 `,x,y)
+ }
+ digit(right?9:8,`157 ${177-lift} Q159 192 172 175 L182 164 C194 150 214 165 203 181 L179 211 Q172 222 140 238`,'M178 187 l9 6',193,174)
+ outline+=' L133 247 H29 C25 223 -3 222 -6 '+(183-lift)+' Z'
+ return `<g transform="translate(${origin} 0) scale(${sign} 1)"><path class="palm" d="${outline}"/>${highlights}<path class="creases" d="${details}"/><rect class="cuff" x="20" y="237" width="122" height="17" rx="6"/><path class="trim" d="M31 245 h99"/>${links}</g>`
+}
+function indicate(){
+ const guide=$('.guide')
+ if(!guide)return
+ const expected=round.text[round.pos],key=physicalKey(expected)
+ const active=new Map(),rings=guide.querySelector('.keyRings')
+ rings.replaceChildren()
+ guide.querySelectorAll('.on').forEach(s=>s.classList.remove('on','modifier','strike'))
+ function mark(k,role){
+  const face=guide.querySelector('[data-pos="'+allKeys.indexOf(k)+'"]')
+  if(!face)return
+  face.classList.add('on',role)
+  const ring=face.cloneNode(false)
+  ring.removeAttribute('data-pos')
+  ring.setAttribute('class',role)
+  rings.append(ring)
+  const id=fingerFor(k)
+  for(const finger of id===10?[8,9]:[id])active.set(finger,{key:k,role})
+ }
+ if(key!==expected)mark(shiftFor(key),'modifier')
+ mark(key,'strike')
+ guide.querySelector('.hands').innerHTML=drawHand(false,active)+drawHand(true,active)
+ if(round.start===null)$('#prompt').innerHTML=I('keyboard',18)+' Type the highlighted key'
+ const hint=keyHint(expected),split=hint.indexOf(' + ')
+ $('#finger').innerHTML=split<0?esc(hint):'<span>'+esc(hint.slice(0,split))+'</span>'+esc(hint.slice(split))
+}
 const fingerDialog=document.createElement('dialog')
 fingerDialog.id='fingerDialog'
 fingerDialog.setAttribute('aria-labelledby','mapTitle')
@@ -717,10 +809,10 @@ function mapAction(action,value){
  if(action==='mapSave'){
   player.fingers=draftMap
   save();fingerDialog.close()
+  if(round)indicate()
   if(round&&page==='Lessons'&&mode==='Lesson'&&currentLesson<28){
-   indicate()
    say(lessonTip(currentLesson))
-  }else if(round&&page==='Lessons'&&mode==='Key review')indicate()
+  }
   else if($('.test')&&round.start===null)say(welcome(),false)
   else if($('.result')&&page!=='Lessons')say(advice(),false)
   if(dialog.open){const b=dialog.querySelector('[data-action="fingerMap"]');if(b)b.textContent=temporary?'Finger map · This tab only':'Finger map · Saved'}
@@ -869,7 +961,7 @@ function sessionBar(){
  return `<div class="readout"><strong id="remaining">${I(mode==='Time'?'timer':'flag',23)}<span></span></strong><div><span>${I('gauge')}<b id="speed">0</b> WPM</span><span>${I('crosshair')}<b id="accuracy">100</b>% <em>Accuracy</em></span></div></div>`
 }
 function bottomBar(){
- return `<div class="bottom"><span id="prompt">${I('keyboard',19)} Start typing to begin</span><aside>${iconBtn('restart','rotate-ccw','Restart (Esc)')}${iconBtn('full',full?'minimize':'maximize',full?'Exit focus view':'Focus view')}</aside></div>`
+ return `<div class="bottom"><span id="prompt">${I('keyboard',19)} Start typing to begin</span><aside>${page==='Typing test'?btn('practiceGuide',player.practiceGuide?'Hide hands':'Show hands','link'):''}${iconBtn('restart','rotate-ccw','Restart (Esc)')}${iconBtn('full',full?'minimize':'maximize',full?'Exit focus view':'Focus view')}</aside></div>`
 }
 function extras(){
  let secs=today(),goal=player.goal*60,pct=Math.min(100,secs/goal*100),keys=targets()
@@ -882,7 +974,7 @@ function test(){
  if(mode==='Smart drill')focusKeys=manualKey?[manualKey]:targets()
  const text=mode==='Custom'?custom:mode==='Smart drill'?drill(focusKeys,wordCount):generate(mode==='Time'?120:wordCount,kind)
  newRound(text,mode==='Time'?duration:0)
- main.innerHTML=coach(welcome())+`<section class="panel test">${controls()}<div class="practice">${sessionBar()}<div class="passage" tabindex="0" role="textbox" aria-label="Typing practice" aria-multiline="true"><div id="lines"></div></div>${bottomBar()}</div></section>${courseLink()}${extras()}`
+ main.innerHTML=coach(welcome())+`<section class="panel test">${controls()}<div class="practice">${sessionBar()}<div class="passage" tabindex="0" role="textbox" aria-label="Typing practice" aria-multiline="true"><div id="lines"></div></div><div id="keyboardSlot">${player.practiceGuide?keyboardGuide():''}</div>${bottomBar()}</div></section>${courseLink()}${extras()}`
  paintText()
  if(player.voice)speak(welcome())
 }
@@ -899,7 +991,7 @@ function updateText(){
  if(chars[pos+1])chars[pos+1].className=''
  const cur=chars[pos];if(!cur)return
  cur.className=wrong?'cursor wrong':'cursor'
- if(page==='Lessons'){if(round.text[pos]===' ')cur.classList.add('spaceCue');indicate()}
+ if(page==='Lessons'||(page==='Typing test'&&player.practiceGuide)){if(round.text[pos]===' ')cur.classList.add('spaceCue');indicate()}
  const lines=$('#lines'),offset=cur.offsetTop,line=parseFloat(getComputedStyle(lines).lineHeight)
  lines.style.transform='translateY(-'+Math.max(0,offset-line)+'px)'
 }
@@ -1140,6 +1232,15 @@ function act(a){
  if(action==='placeConfirm')return confirmPlacement()
  if(action==='lesson')return launchLesson(+val)
  if(action==='review')return launchLesson(currentLesson,reviewText)
+ if(action==='practiceGuide'){
+  player.practiceGuide=!player.practiceGuide
+  save()
+  $('#keyboardSlot').innerHTML=player.practiceGuide?keyboardGuide():''
+  $('[data-action=practiceGuide]').textContent=player.practiceGuide?'Hide hands':'Show hands'
+  if(!player.practiceGuide&&round.start===null)$('#prompt').innerHTML=I('keyboard',19)+' Start typing to begin'
+  updateText()
+  return
+ }
  if(action==='guide'){showGuide=!showGuide;$('#keyboardSlot').innerHTML=showGuide?keyboardGuide():'';$('[data-action=guide]').textContent=showGuide?'Hide keys':'Show keys';if(!showGuide&&round.start===null)$('#prompt').innerHTML=I('keyboard',18)+' Start typing to begin';indicate();return}
  if(action==='page')navigate(val)
  if(action==='restart')restart()

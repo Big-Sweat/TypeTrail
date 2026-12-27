@@ -10,6 +10,7 @@ On your first visit, take the 60-second placement test without looking down, or 
 - Race a pace rival in Trail Sprint or catch falling words in Star Catch.
 - See which letters slow you down, then run a smart drill.
 - In Settings, open Finger map. Press or select a key, choose a finger and save. Each local player has their own assignments. Shifted characters use the same physical key.
+- Follow the hands in guided lessons, or choose Show hands in Typing test and Smart drill. Orange marks the next finger and key. Teal marks the finger holding Shift. Both thumbs light up when either can press Space.
 - Turn on spoken coaching with the speaker button beside Pip.
 
 ## Saving progress

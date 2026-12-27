@@ -41,21 +41,94 @@ function lessonTip(n){
  if(n===17)return 'Use the highlighted finger for each number, then return to your home keys.'
  return tip
 }
+// Key centers are shared by the keycaps, labels and fingertips in SVG units.
+const keyGeometry=new Map()
+keyRows.forEach((row,r)=>row.forEach((key,i)=>{
+ let x=[38,64,78,53,303][r]+50*i,w=45
+ if(key==='LS'){x=39;w=73}
+ if(key==='RS'){x=621;w=81}
+ if(key===' ')w=279
+ keyGeometry.set(key,{x,y:20+38*r,w})
+}))
 function keyboardGuide(){
- return '<div class="guide" aria-label="US QWERTY keyboard"><div id="finger"></div>'+keyRows.map(row=>'<div>'+row.map(k=>{
- const label=k===' '?'Space':k.length>1?'Shift':k.toUpperCase()
- return '<span data-pos="'+allKeys.indexOf(k)+'" class="'+('fj'.includes(k)?'anchor':k===' '?'space':k.length>1?'shift':'')+'">'+esc(label)+'</span>'
- }).join('')+'</div>').join('')+'</div>'
-}
-function indicate(){
- if(!$('.guide'))return
- const expected=round.text[round.pos],key=physicalKey(expected)
- document.querySelectorAll('.guide span.on').forEach(s=>s.classList.remove('on'))
- for(const k of key===expected?[key]:[key,shiftFor(key)])$('.guide [data-pos="'+allKeys.indexOf(k)+'"]')?.classList.add('on')
- if(round.start===null)$('#prompt').innerHTML=I('keyboard',18)+' Type the highlighted key'
- $('#finger').textContent=keyHint(expected)
+ let faces='',labels=''
+ for(const [key,{x,y,w}] of keyGeometry){
+  const pos=allKeys.indexOf(key),label=key===' '?'Space':key.length>1?'Shift':key.toUpperCase()
+  faces+='<rect data-pos="'+pos+'" x="'+(x-w/2)+'" y="'+(y-16)+'" width="'+w+'" height="32" rx="6" class="'+('fj'.includes(key)?'anchor':'')+'"><title>'+esc(keyName(key))+'</title></rect>'
+  labels+='<text x="'+x+'" y="'+(y+6)+'" class="'+(w>45?'wide':'')+'">'+esc(label)+'</text>'
+ }
+ return '<div class="guide"><div id="finger"></div><svg viewBox="0 0 695 258" aria-hidden="true"><g class="keyFaces">'+faces+'</g><g class="hands"></g><g class="keyRings"></g><g class="legends">'+labels+'</g></svg></div>'
 }
 
+// Draw both hands from the same outline, mirrored around their home keys.
+// Limit the reach so a custom cross-hand assignment never twists the fingers.
+function drawHand(right,active){
+ const sign=right?-1:1,pinky=right?7:0
+ const homeX=keyGeometry.get(right?';':'a').x
+ const outer=keyGeometry.get(active.get(pinky)?.key)
+ const slide=outer?Math.min(72,Math.max(0,(homeX-outer.x)*sign-51)):0
+ const origin=homeX-sign*slide
+ const raised=[0,1,2,3].some(i=>keyGeometry.get(active.get(pinky+sign*i)?.key)?.y===20)
+ const lift=raised?25:0
+ let outline='M -6 '+(183-lift),details='',highlights='',links=''
+ function digit(id,path,detail,x,y){
+  outline+=' L'+path
+  const target=active.get(id)
+  if(target){
+   highlights+='<path data-finger="'+id+'" class="'+target.role+'" d="M '+path+' Z"/>'
+   // Link unusual assignments to the highlighted key without crossing the fingers.
+   const point=keyGeometry.get(target.key),tx=(point.x-origin)*sign
+   if(Math.abs(tx-x)>point.w/2+9||Math.abs(point.y-y)>26)
+    links+='<path class="reach '+target.role+'" d="M '+x+' '+y+' L'+tx+' '+point.y+'"/>'
+  }
+  details+=detail
+ }
+ for(let i=0;i<4;i++){
+  const id=pinky+sign*i, target=active.get(id)
+  const bx=[12,55,97,139][i],by=[183,171,167,177][i]-lift
+  const home=50*i
+  let x=home,y=[110,100,96,103][i]-lift*.68
+  if(target){
+   const point=keyGeometry.get(target.key)
+   const dx=(point.x-origin)*sign-home
+   x+=Math.max(i===0?-49:-27,Math.min(i===3?53:27,dx))
+   y=Math.min(146,point.y+5)
+  }
+  // Round the fingertip perpendicular to its direction of travel.
+  const angle=Math.atan2(x-bx,by-y)*.82
+  const rx=14*Math.cos(angle),ry=14*Math.sin(angle)
+  const path=`${bx-18} ${by} Q${bx-18} ${by-15} ${x-rx} ${y-ry} a14 14 0 0 1 ${2*rx} ${2*ry} Q${bx+18} ${by-15} ${bx+18} ${by}`
+  digit(id,path,`M${(x+bx)/2-6} ${(y+by)/2} q6 -3 12 0 `,x,y)
+ }
+ digit(right?9:8,`157 ${177-lift} Q159 192 172 175 L182 164 C194 150 214 165 203 181 L179 211 Q172 222 140 238`,'M178 187 l9 6',193,174)
+ outline+=' L133 247 H29 C25 223 -3 222 -6 '+(183-lift)+' Z'
+ return `<g transform="translate(${origin} 0) scale(${sign} 1)"><path class="palm" d="${outline}"/>${highlights}<path class="creases" d="${details}"/><rect class="cuff" x="20" y="237" width="122" height="17" rx="6"/><path class="trim" d="M31 245 h99"/>${links}</g>`
+}
+function indicate(){
+ const guide=$('.guide')
+ if(!guide)return
+ const expected=round.text[round.pos],key=physicalKey(expected)
+ const active=new Map(),rings=guide.querySelector('.keyRings')
+ rings.replaceChildren()
+ guide.querySelectorAll('.on').forEach(s=>s.classList.remove('on','modifier','strike'))
+ function mark(k,role){
+  const face=guide.querySelector('[data-pos="'+allKeys.indexOf(k)+'"]')
+  if(!face)return
+  face.classList.add('on',role)
+  const ring=face.cloneNode(false)
+  ring.removeAttribute('data-pos')
+  ring.setAttribute('class',role)
+  rings.append(ring)
+  const id=fingerFor(k)
+  for(const finger of id===10?[8,9]:[id])active.set(finger,{key:k,role})
+ }
+ if(key!==expected)mark(shiftFor(key),'modifier')
+ mark(key,'strike')
+ guide.querySelector('.hands').innerHTML=drawHand(false,active)+drawHand(true,active)
+ if(round.start===null)$('#prompt').innerHTML=I('keyboard',18)+' Type the highlighted key'
+ const hint=keyHint(expected),split=hint.indexOf(' + ')
+ $('#finger').innerHTML=split<0?esc(hint):'<span>'+esc(hint.slice(0,split))+'</span>'+esc(hint.slice(split))
+}
 const fingerDialog=document.createElement('dialog')
 fingerDialog.id='fingerDialog'
 fingerDialog.setAttribute('aria-labelledby','mapTitle')
@@ -106,10 +179,10 @@ function mapAction(action,value){
  if(action==='mapSave'){
   player.fingers=draftMap
   save();fingerDialog.close()
+  if(round)indicate()
   if(round&&page==='Lessons'&&mode==='Lesson'&&currentLesson<28){
-   indicate()
    say(lessonTip(currentLesson))
-  }else if(round&&page==='Lessons'&&mode==='Key review')indicate()
+  }
   else if($('.test')&&round.start===null)say(welcome(),false)
   else if($('.result')&&page!=='Lessons')say(advice(),false)
   if(dialog.open){const b=dialog.querySelector('[data-action="fingerMap"]');if(b)b.textContent=temporary?'Finger map · This tab only':'Finger map · Saved'}
