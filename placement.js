@@ -6,7 +6,7 @@ function placementButton(){
  return btn('placement',I('crosshair',18)+(player.placement?'Retake placement test':'Placement test'),'secondary')
 }
 function placementIntro(){
- modal('60-second placement test',`<div class="rule">${I('crosshair',24)}<strong>${eyesRule}</strong></div><p>Find the bumps on F and J with your index fingers. Keep looking at the words, even if you get stuck. If a key turns red, try it again.</p><p>Type at your usual pace. Your first keystroke starts the timer. Pip will use your speed and accuracy to suggest a lesson.</p><div class="actions">${btn('placeStart','I’m ready '+I('arrow-right',18),'primary')}${btn('close','Cancel','secondary')}</div>`)
+ modal('60-second placement test',`<div class="rule">${I('crosshair',24)}<strong>${eyesRule}</strong></div><p>Feel for the bumps on F and J. Keep looking at the words, even if you get stuck. If a key turns red, try it again.</p><p>Type at your usual pace. Your first keystroke starts the timer. Pip will use your speed and accuracy to suggest a lesson.</p><div class="actions">${btn('placeStart','I’m ready '+I('arrow-right',18),'primary')}${btn('close','Cancel','secondary')}</div>`)
  speak(eyesRule+' The test starts when you begin typing.')
 }
 function startPlacement(){

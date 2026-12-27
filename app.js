@@ -219,7 +219,7 @@ function type(key){
  v.errors++;v.combo=0
  if(page==='Lessons'&&expected!==' '){v.missed??={};v.missed[expected]=(v.missed[expected]||0)+1}
  if(player.hints&&(page!=='Lessons'||showGuide)&&(v.errors===1||v.errors%5===0)){
- let hint=expected===' '?'Tap the space bar to move to the next word.':key.toLowerCase()===k?'Check Shift or Caps Lock. Match the highlighted letter.':'Try “'+expected+'” again. Take a breath and keep going.'
+ let hint=expected===' '?'Tap Space with '+(fingerFor(' ')===10?'either thumb':'your '+fingerText(' '))+'.':key.toLowerCase()===k?'Check Shift or Caps Lock. Match the highlighted letter.':'Try “'+expected+'” again with your '+fingerText(physicalKey(expected))+'.'
  say(page==='Lessons'&&$('#finger')&&key.toLowerCase()!==k?'Try again. '+$('#finger').textContent:hint)
  }
  }else{
@@ -273,7 +273,7 @@ function toggleVoice(){
  $$('.voice').forEach(b=>{b.innerHTML=I(player.voice?'volume-2':'volume-x');b.title=player.voice?'Mute Pip':'Enable spoken tips';b.setAttribute('aria-label',b.title)})
 }
 function settings(){
- modal('Settings',`<form id="prefs"><label>Display name<input id="name" required maxlength="20" value="${esc(player.name)}"></label>
+ modal('Settings',`<form id="prefs">${btn('fingerMap',I('keyboard',18)+'Finger map'+I('chevron-right',16),'secondary')}<label>Display name<input id="name" required maxlength="20" value="${esc(player.name)}"></label>
  <label>Daily goal in minutes<input id="goal" type="number" min="1" max="120" required value="${player.goal}"></label>
  <label class="check"><input type="checkbox" id="speak" ${player.voice?'checked':''}>Speak Pip’s tips aloud</label>
  <label class="check"><input type="checkbox" id="hints" ${player.hints?'checked':''}>Coach me during rounds</label>
@@ -312,6 +312,8 @@ function act(a){
  const [action,val]=a.split(':')
  const b=document.activeElement
  if(b instanceof HTMLButtonElement)b.blur()
+ if(action==='fingerMap')return openFingerMap()
+ if(fingerDialog.open)return mapAction(action,val)
  if(action==='close'){dialog.close();window.speechSynthesis?.cancel();return}
  if(action==='voice')return toggleVoice()
  if(action==='profiles')return profiles()
@@ -359,7 +361,7 @@ dialog.addEventListener('submit',e=>{
  save();dialog.close();header()
  if($('.extras'))$('.extras').outerHTML=extras()
  if(round&&round.start===null&&!round.game&&page!=='Lessons')say(welcome(),false)
- if(!round&&page!=='Typing test')render()
+ if(!round&&page!=='Typing test'&&!$('.result')&&!$('.confirmRun'))render()
  drawArt();if(!temporary)toast('Settings saved')
  }
  if(id==='own'){
@@ -370,6 +372,7 @@ dialog.addEventListener('submit',e=>{
  if(id==='paceForm'){player.pace=+$('#pace').value;save();dialog.close();startGame('Trail Sprint')}
 })
 window.addEventListener('keydown',e=>{
+ if(fingerDialog.open)return mapKeydown(e)
  if(dialog.open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
  if(e.key==='Escape'&&round){if(full)act('full');else restart();return}
  if(!round||e.target.closest?.('input,textarea,select')||e.target.closest?.('button')&&[' ','Enter'].includes(e.key))return

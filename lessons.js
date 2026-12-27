@@ -13,9 +13,9 @@ const chapters=[
 ]
 const lessons=[
  ['Find F and J','Feel the bumps on F and J. Rest your left index finger on F and your right one on J. Tap, then release.','fjfjffjjfj',75],
- ['Thumb on Space','Tap the wide space bar with either thumb when you see the space symbol. Keep your index fingers on F and J.','f j fj jf ff jj fj jf',80],
+ ['The space bar','Tap the wide space bar with either thumb when you see the space symbol. Keep your index fingers on F and J.','f j fj jf ff jj fj jf',80],
  ['Add D and K','Rest your middle fingers on D and K. Keep the other fingers relaxed.','df jk fd kj fj dk df jk fdk jdf',82],
- ['Ring fingers','Rest your ring fingers on S and L. Try to feel the keys without looking down.','sd kl ds lk fl sk sl fj jf ld sdk jkl',84],
+ ['Add S and L','Rest your ring fingers on S and L. Try to feel the keys without looking down.','sd kl ds lk fl sk sl fj jf ld sdk jkl',84],
  ['Home row words','Set your pinkies on A and the semicolon. Keep both thumbs just above the space bar.','a; ;a asdf jkl; sad dad fall flask salad ask all add',85],
  ['Reach for G and H','Slide your index fingers inward for G and H, then bring them back to F and J.','fg jh gf hj had glad gas flag dash half glass flash hall',86],
  ['E and I','Reach up with your middle fingers for E and I. Let each finger come back home.','de ki ed ik lid hide feed field sail fish leaf shade hillside',87],
@@ -95,22 +95,6 @@ function lessonMap(){
  }).join('')}</div>`
 }
 chapters.forEach(([,,,badge],i)=>awards.push([badge,i===5?'Pass both summit trials at 40 WPM.':i===finalChapter?'Pass both expert trials at 105 WPM and 98% accuracy.':'Pass every lesson in chapter '+(i+1)+'.',chapters[i][2],()=>chapterEarned(i)]))
-const fingerNames=['Left pinky','Left ring finger','Left middle finger','Left index finger','Right index finger','Right middle finger','Right ring finger','Right pinky']
-const fingerKeys=['1qaz','2wsx','3edc','45rtfgvb','67yuhjnm','8ik,','9ol.',"0p;/'"]
-const shiftKeys={'!':'1','@':'2',':':';','?':'/'}
-function keyboardGuide(){
- const rows=['1234567890','qwertyuiop',"asdfghjkl;'","<zxcvbnm,./>",' ']
- return `<div class="guide" aria-label="US QWERTY keyboard"><div id="finger"></div>${rows.map(row=>'<div>'+[...row].map(key=>`<span data-code="${key.charCodeAt()}" class="${'fj'.includes(key)?'anchor':''} ${key===' '?'space':key==='<'||key==='>'?'shift':''}">${key===' '?'Space':key==='<'||key==='>'?'Shift':key.toUpperCase()}</span>`).join('')+'</div>').join('')}</div>`
-}
-function indicate(){
- if(!$('.guide'))return
- const expected=round.text[round.pos],key=shiftKeys[expected]||expected.toLowerCase(),idx=fingerKeys.findIndex(k=>k.includes(key))
- let side=idx<4?'Right':'Left'
- $$('.guide span.on').forEach(s=>s.classList.remove('on'))
- for(let k of key===expected?[key]:[key,idx<4?'>':'<'])$('.guide [data-code="'+k.charCodeAt()+'"]')?.classList.add('on')
- if(round.start===null)$('#prompt').innerHTML=I('keyboard',18)+' Type the highlighted key'
- $('#finger').textContent=key===' '?'Space · Either thumb':(key!==expected?'Hold '+side.toLowerCase()+' Shift + ':'')+key.toUpperCase()+' · '+fingerNames[idx]
-}
 function launchLesson(n,review=''){
  if(!lessons[n]||n>nextLesson())return
  page='Lessons';mode=review?'Key review':'Lesson';currentLesson=n;reviewText=review
@@ -118,9 +102,9 @@ function launchLesson(n,review=''){
  full=false;document.body.classList.remove('focus')
  showGuide=!!review||n<25
  newRound(text)
- const tip=review?'Let’s work on the keys that slowed you down. Practice these first, then try the lesson again.':l.tip
+ const tip=review?'Let’s work on the keys that slowed you down. Practice these first, then try the lesson again.':lessonTip(n)
  header()
- main.innerHTML=coach(tip)+`<section class="panel coursePlay ${n>=30&&!review?'advanced':''}"><div class="row lessonTitle"><div><h3>${review?'Key review':(n+1)+'. '+l.name}</h3><small>${review?'Practice at your own pace':lessonGoal(l)}</small></div>${btn('page:Lessons',I('book-open',18)+'Lessons','secondary')}</div><div class="practice">${sessionBar()}<div class="passage" tabindex="0" role="textbox" aria-label="Lesson"><div id="lines"></div></div><div id="keyboardSlot">${showGuide?keyboardGuide():''}</div><div class="bottom"><span id="prompt">${I('keyboard',18)} ${showGuide?'Type the highlighted key':'Start typing to begin'}</span><aside>${review||n<28?btn('guide',showGuide?'Hide keys':'Show keys','link'):''}${iconBtn('restart','rotate-ccw','Restart (Esc)')}</aside></div></div></section>`
+ main.innerHTML=coach(tip)+`<section class="panel coursePlay ${n>=30&&!review?'advanced':''}"><div class="row lessonTitle"><div><h3>${review?'Key review':(n+1)+'. '+l.name}</h3><small>${review?'Practice at your own pace':lessonGoal(l)}</small></div>${btn('page:Lessons',I('book-open',18)+'Lessons','secondary')}</div><div class="practice">${sessionBar()}<div class="passage" tabindex="0" role="textbox" aria-label="Lesson"><div id="lines"></div></div><div id="keyboardSlot">${showGuide?keyboardGuide():''}</div><div class="bottom"><span id="prompt">${I('keyboard',18)} ${showGuide?'Type the highlighted key':'Start typing to begin'}</span><aside>${review||n<28?btn('fingerMap','Finger map','link'):''}${review||n<28?btn('guide',showGuide?'Hide keys':'Show keys','link'):''}${iconBtn('restart','rotate-ccw','Restart (Esc)')}</aside></div></div></section>`
  drawArt();paintText();metrics();speak(tip);window.scrollTo(0,0)
 }
 function gradeLesson(v){

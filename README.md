@@ -9,6 +9,7 @@ On your first visit, take the 60-second placement test without looking down, or 
 - Work through 50 lessons, 150 stars and 10 chapter badges. Earn Proficient typist at 40 WPM, then aim for Expert typist by completing both final passages at 105 WPM with at least 98% accuracy.
 - Race a pace rival in Trail Sprint or catch falling words in Star Catch.
 - See which letters slow you down, then run a smart drill.
+- In Settings, open Finger map. Press or select a key, choose a finger and save. Each local player has their own assignments. Shifted characters use the same physical key.
 - Turn on spoken coaching with the speaker button beside Pip.
 
 ## Saving progress

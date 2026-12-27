@@ -118,7 +118,6 @@ function record(v,observations){
 function advice(){
  let z=weak()[0]
  if(!z)return player.history.length?'You’re finding your rhythm! Look one word ahead as you type.':'Keep your fingers on the home row and your eyes on the words.'
- let finger=['qaz','wsx','edc','rfvtgb','yhnujm','ik','ol','p'].findIndex(s=>s.includes(z.key))
- let tip=finger<0?'Try typing the pair in one smooth motion.':'Try your '+['left pinky','left ring finger','left middle finger','left index finger','right index finger','right middle finger','right ring finger','right pinky'][finger]+'.'
+ let tip=z.key.length>1?'Try typing the pair in one smooth motion.':'Try your '+fingerText(z.key)+'.'
  return '“'+z.key+'” '+(z.misses?'tripped you up '+z.misses+' time'+(z.misses===1?'':'s') :'took a little longer')+'. '+tip
 }

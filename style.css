@@ -164,3 +164,32 @@ input:not([type=checkbox]),textarea{display:block;margin-top:6px;padding:10px;bo
 
 .coursePlay.advanced .passage{height:calc(3 * var(--lh));letter-spacing:0}
 .coursePlay.advanced #lines{transition:none}
+
+/* Physical keyboard and per-player fingering */
+.guide{max-width:650px}.guide span{flex-basis:6.5%}.guide .shift{flex-basis:10%}
+.guide>div:nth-child(2){transform:none}.guide>div:nth-child(3){transform:translateX(3%)}.guide>div:nth-child(4){transform:translateX(-2.5%)}.guide>div:nth-child(5){transform:translateX(-2%)}
+.coursePlay .bottom aside{gap:16px}
+#fingerDialog{width:min(710px,95vw);padding:21px 26px 24px}
+#fingerDialog>.row:first-child{margin-bottom:4px}
+#fingerDialog p{margin-top:0;overflow-wrap:anywhere}
+#fingerDialog p strong{color:var(--ink)}
+.mapBoard{background:#f1eee6;border-radius:12px;padding:10px 12px 13px}
+.mapBoard>div{display:flex;justify-content:center;gap:5px;padding:3px 0}
+.mapBoard button{position:relative;min-width:0;flex:0 1 7%;height:33px;font:650 16px Jet,monospace;padding:0 2px;background:var(--card);border:1.5px solid var(--ink);box-shadow:0 2px var(--ink);border-radius:6px}
+.mapBoard .wideKey{flex-basis:11%;font:800 14px Nunito}
+.mapBoard .longKey{flex-basis:42%;font:800 15px Nunito}
+.mapBoard button:hover,.handChoices button:hover{background:#ffeddb}
+.mapBoard button[aria-pressed=true]{background:var(--orange)}
+.mapBoard .customKey:after{content:"";width:7px;height:7px;background:#206952;border-radius:50%;position:absolute;top:2px;right:2px}
+.mapReadout{font-size:20px;color:var(--rust);font-weight:950;text-align:center;margin:14px 0 8px}
+.handChoices{display:grid;gap:20px;grid-template-columns:1fr 1fr}
+.handChoices section{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.handChoices strong{grid-column:1/-1;margin-bottom:3px}
+.handChoices button{border:1px solid #c4c2bc;background:var(--card);font-size:14px;padding:9px 4px;text-transform:capitalize;border-radius:8px}
+.handChoices button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.mapTools{justify-content:flex-start;margin:12px 0;gap:4px 18px}.mapTools button:disabled{cursor:default;opacity:.55;text-decoration:none}
+#mapCount{margin-left:auto}
+.mapActions{padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:705px){#fingerDialog{padding:16px 12px 20px}.handChoices{grid-template-columns:1fr;gap:10px}.mapBoard{padding:8px 4px 10px}.mapBoard>div{gap:2px}.mapBoard button{font-size:13px;flex-basis:7.2%}.mapBoard .wideKey{font-size:10px}.mapBoard .customKey:after{width:5px;height:5px}#mapCount{margin-left:0}#finger{font-size:15px}.coursePlay .bottom{flex-wrap:wrap}.coursePlay .bottom aside{gap:10px;margin-left:auto}}
+
+.handChoices button,.mapBoard button{transition:transform .12s}
